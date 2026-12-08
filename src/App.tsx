@@ -48,7 +48,7 @@ type Project = {
   about: string
   role: string
   stack: string
-  visual: 'chronos' | 'bored' | 'caledoro' | 'nitpicker'
+  visual: 'sukimtg' | 'chronos' | 'bored' | 'caledoro' | 'nitpicker' | 'skills'
   screenshots: string[]
   links: { label: string; href: string }[]
 }
@@ -56,6 +56,18 @@ type Project = {
 const projects: Project[] = [
   {
     number: '01',
+    title: 'SukiMTG',
+    kind: 'Magic: The Gathering card marketplace app',
+    summary: 'Scan cards with the camera, track a collection with daily prices, and buy and sell with other players.',
+    about: 'A mobile marketplace for Magic: The Gathering players in the Philippines. Point the camera at a card to identify it, track a collection with daily prices, and list cards, chat, and close deals with other players.',
+    role: 'Solo developer. I built the Expo app, the Supabase backend for listings, chat, reviews, deals, and push notifications, on-device card recognition with a DINOv2 model in ONNX, and nightly jobs that import the Scryfall catalogue and TCGplayer prices.',
+    stack: 'React Native · Expo · TypeScript · Supabase · PostgreSQL · ONNX · Python',
+    visual: 'sukimtg',
+    screenshots: [],
+    links: [{ label: 'View data repository', href: 'https://github.com/choonhows/sukimtg-data' }],
+  },
+  {
+    number: '02',
     title: 'Chronos',
     kind: 'Automated university class scheduling',
     summary: 'ARM-guided genetic scheduling with tested APIs and AI-assisted Jira/GitHub MCP ticketing.',
@@ -67,7 +79,7 @@ const projects: Project[] = [
     links: [{ label: 'View repository', href: 'https://github.com/saiimonn/Chronos' }],
   },
   {
-    number: '02',
+    number: '03',
     title: 'Bored',
     kind: 'Collaborative short-break game collection',
     summary: 'Built Color, Shape, and Pattern with daily challenges, local progress, accessible controls, tests, and CI/CD.',
@@ -79,7 +91,7 @@ const projects: Project[] = [
     links: [{ label: 'Visit live site', href: 'https://bored.dcism.org' }],
   },
   {
-    number: '03',
+    number: '04',
     title: 'Caledoro',
     kind: 'Offline-first mobile productivity',
     summary: 'Tasks, focus sessions, calendar tools, widgets, and AI-assisted task breakdown.',
@@ -91,7 +103,7 @@ const projects: Project[] = [
     links: [{ label: 'View repository', href: 'https://github.com/choonhows/Caledoro' }],
   },
   {
-    number: '04',
+    number: '05',
     title: 'NitPicker',
     kind: 'PhilNITS FE preparation platform',
     summary: 'Mock exams, explanations, analytics, and previous-exam browsing.',
@@ -101,6 +113,18 @@ const projects: Project[] = [
     visual: 'nitpicker',
     screenshots: ['projects/nitpicker-1.webp', 'projects/nitpicker-2.webp', 'projects/nitpicker-3.webp', 'projects/nitpicker-4.webp'],
     links: [{ label: 'Visit live site', href: 'https://nitpicker.dcism.org' }],
+  },
+  {
+    number: '06',
+    title: 'agent-skills-updater',
+    kind: 'Command-line tool for AI coding agents',
+    summary: 'Finds every installed agent skill, traces it to its GitHub source, and keeps it up to date.',
+    about: 'A single-file Python tool that finds the skills installed for Claude Code, Codex, Cursor, Gemini CLI, OpenCode, and Copilot, works out which GitHub repository each one came from, and updates them.',
+    role: 'Solo developer. I built source detection from lock files, frontmatter links, the skills.sh directory, and GitHub search, confirmed by comparing file contents; hash-based protection for skills edited locally; and a daily systemd timer.',
+    stack: 'Python · Git · GitHub API · systemd',
+    visual: 'skills',
+    screenshots: [],
+    links: [{ label: 'View repository', href: 'https://github.com/choonhows/agent-skills-updater' }],
   },
 ]
 
@@ -195,7 +219,19 @@ function ProjectPreview({ visual, title }: { visual: Project['visual']; title: s
     )
   }
 
+  if (visual === 'skills') {
+    return (
+      <div className="project-preview skills-preview" aria-hidden="true">
+        <span className="skills-brand">
+          <small>$ agent-skills-updater</small>
+          <strong>update</strong>
+        </span>
+      </div>
+    )
+  }
+
   const previewAssets = {
+    sukimtg: 'sukimtg-logo.png',
     bored: 'bored-logo.svg',
     caledoro: 'caledoro-logo.png',
     nitpicker: 'nitpicker-logo.svg',
