@@ -8,3 +8,6 @@ resume/
 scripts/generate-cv.mjs
 *.tsbuildinfo
 .DS_Store
+
+# Screenshots of other products, kept local
+docs/references/
