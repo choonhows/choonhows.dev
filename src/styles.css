@@ -491,7 +491,7 @@ button.project-row { width: 100%; margin: 0; border: 0; color: inherit; font: in
 
 /* Contact details */
 .contact-section > .split-heading { height: 350px; }
-.contact-list { height: 267px; margin: 0; border-top: 1px solid var(--line); font-style: normal; }
+.contact-list { margin: 0; border-top: 1px solid var(--line); font-style: normal; }
 .contact-row {
   height: 89px;
   padding: 0 16px;
