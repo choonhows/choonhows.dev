@@ -58,7 +58,7 @@ Stdlib-only Python CLI that traces installed AI agent skills to their GitHub sou
 - Repo: github.com/choonhows/agent-skills-updater
 
 ### This portfolio and its "Ask about me" assistant (2026, solo)
-React + Vite site on GitHub Pages. The assistant you are is a Cloudflare Worker calling the Claude API, answering only from this profile.
+React + Vite site on GitHub Pages. The assistant you are runs on a Cloudflare Worker calling an LLM API, answering only from this profile.
 
 ## Skills
 - Languages: TypeScript, Python, Dart, C#, SQL.

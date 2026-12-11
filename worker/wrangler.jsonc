@@ -5,6 +5,7 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
   "vars": {
     "ALLOWED_ORIGINS": "https://choonhows.github.io,http://localhost:5173,http://localhost:4173"
   },
@@ -12,5 +13,5 @@
   "ratelimits": [
     { "name": "RATE_LIMITER", "namespace_id": "2401", "simple": { "limit": 8, "period": 60 } }
   ]
-  // Secret, set once: npx wrangler secret put ANTHROPIC_API_KEY
+  // Optional: npx wrangler secret put ANTHROPIC_API_KEY  (switches answers from free Workers AI to Claude)
 }

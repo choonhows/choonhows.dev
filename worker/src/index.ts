@@ -2,10 +2,14 @@ import Anthropic from '@anthropic-ai/sdk'
 import { PROFILE } from './profile'
 
 interface Env {
-  ANTHROPIC_API_KEY: string
+  ANTHROPIC_API_KEY?: string
   ALLOWED_ORIGINS: string
   RATE_LIMITER: RateLimit
+  AI: Ai
 }
+
+// Free default: Cloudflare Workers AI. Set ANTHROPIC_API_KEY to switch to Claude.
+const WORKERS_AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
 
 type ChatTurn = { role: 'user' | 'assistant'; content: string }
 
@@ -27,7 +31,6 @@ Use section names as they appear in the profile, such as SukiMTG, Chronos, Bored
 ${PROFILE}
 </profile>`
 
-const client = (env: Env) => new Anthropic({ apiKey: env.ANTHROPIC_API_KEY })
 
 function corsHeaders(origin: string | null, env: Env): HeadersInit {
   const allowed = env.ALLOWED_ORIGINS.split(',').map((o) => o.trim())
@@ -63,6 +66,94 @@ function parseTurns(body: unknown): ChatTurn[] | null {
   return turns[turns.length - 1].role === 'user' ? turns : null
 }
 
+const encoder = new TextEncoder()
+const REFUSAL_TEXT = "I can't help with that one. Ask me about Chrislyr's projects, skills or experience.\nSources: none"
+
+function claudeStream(apiKey: string, turns: ChatTurn[]): ReadableStream<Uint8Array> {
+  const stream = new Anthropic({ apiKey }).beta.messages.stream({
+    model: 'claude-opus-5-5',
+    max_tokens: 1024,
+    output_config: { effort: 'low' },
+    betas: ['server-side-fallback-2026-07-01'],
+    fallbacks: 'default',
+    system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
+    messages: turns,
+  })
+
+  return new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let wroteText = false
+      try {
+        for await (const event of stream) {
+          if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
+            wroteText = true
+            controller.enqueue(encoder.encode(event.delta.text))
+          }
+        }
+        const final = await stream.finalMessage()
+        if (final.stop_reason === 'refusal' && !wroteText) controller.enqueue(encoder.encode(REFUSAL_TEXT))
+      } catch (err) {
+        console.error('claude stream failed', err)
+        controller.enqueue(encoder.encode('\n\n[[error]]'))
+      } finally {
+        controller.close()
+      }
+    },
+  })
+}
+
+// Workers AI streams server-sent events; pull the text out of each `data:` line.
+function textFromEvent(data: string): string {
+  try {
+    const parsed = JSON.parse(data) as { response?: unknown; choices?: { delta?: { content?: unknown } }[] }
+    if (typeof parsed.response === 'string') return parsed.response
+    const delta = parsed.choices?.[0]?.delta?.content
+    return typeof delta === 'string' ? delta : ''
+  } catch {
+    return ''
+  }
+}
+
+function workersAiStream(env: Env, turns: ChatTurn[]): ReadableStream<Uint8Array> {
+  return new ReadableStream<Uint8Array>({
+    async start(controller) {
+      try {
+        const sse = (await env.AI.run(WORKERS_AI_MODEL, {
+          messages: [{ role: 'system', content: SYSTEM }, ...turns],
+          max_tokens: 700,
+          stream: true,
+        })) as ReadableStream<Uint8Array>
+        const reader = sse.getReader()
+        const decoder = new TextDecoder()
+        let buffer = ''
+        let wroteText = false
+        for (;;) {
+          const { done, value } = await reader.read()
+          if (done) break
+          buffer += decoder.decode(value, { stream: true })
+          const lines = buffer.split('\n')
+          buffer = lines.pop() ?? ''
+          for (const line of lines) {
+            const data = line.trim().replace(/^data:\s*/, '')
+            if (!line.trim().startsWith('data:') || data === '[DONE]') continue
+            const text = textFromEvent(data)
+            if (text) {
+              wroteText = true
+              controller.enqueue(encoder.encode(text))
+            }
+          }
+        }
+        if (!wroteText) controller.enqueue(encoder.encode('\n\n[[error]]'))
+      } catch (err) {
+        console.error('workers ai failed', err)
+        controller.enqueue(encoder.encode('\n\n[[error]]'))
+      } finally {
+        controller.close()
+      }
+    },
+  })
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const origin = request.headers.get('Origin')
@@ -87,41 +178,7 @@ export default {
       turns = null
     }
     if (!turns) return json(400, { error: 'bad_request' }, cors)
-    if (!env.ANTHROPIC_API_KEY) return json(503, { error: 'not_configured' }, cors)
-
-    const stream = client(env).beta.messages.stream({
-      model: 'claude-opus-5-5',
-      max_tokens: 1024,
-      output_config: { effort: 'low' },
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
-      messages: turns,
-    })
-
-    const encoder = new TextEncoder()
-    const body = new ReadableStream<Uint8Array>({
-      async start(controller) {
-        let wroteText = false
-        try {
-          for await (const event of stream) {
-            if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
-              wroteText = true
-              controller.enqueue(encoder.encode(event.delta.text))
-            }
-          }
-          const final = await stream.finalMessage()
-          if (final.stop_reason === 'refusal' && !wroteText) {
-            controller.enqueue(encoder.encode("I can't help with that one. Ask me about Chrislyr's projects, skills or experience.\nSources: none"))
-          }
-        } catch (err) {
-          console.error('claude stream failed', err)
-          controller.enqueue(encoder.encode('\n\n[[error]]'))
-        } finally {
-          controller.close()
-        }
-      },
-    })
+    const body = env.ANTHROPIC_API_KEY ? claudeStream(env.ANTHROPIC_API_KEY, turns) : workersAiStream(env, turns)
 
     return new Response(body, {
       headers: { ...cors, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },

@@ -237,7 +237,7 @@ export function AskSection({ avatarSrc, sourceTargets, onOpenSource }: Props) {
       </form>
 
       <div className="ask-footer">
-        <span>Answers by Claude. They can be wrong; the CV is the source of truth.</span>
+        <span>AI answers can be wrong; my CV is the source of truth.</span>
         {hasThread && (
           <button type="button" onClick={reset}><RotateCcw size={14} /> New conversation</button>
         )}
