@@ -11,3 +11,4 @@ scripts/generate-cv.mjs
 
 # Screenshots of other products, kept local
 docs/references/
+.wrangler

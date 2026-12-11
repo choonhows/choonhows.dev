@@ -7,7 +7,7 @@
   "observability": { "enabled": true },
   "ai": { "binding": "AI" },
   "vars": {
-    "ALLOWED_ORIGINS": "https://choonhows.dev,https://www.choonhows.dev,https://choonhows.pages.dev,https://choonhows.github.io,http://localhost:5173,http://localhost:4173"
+    "ALLOWED_ORIGINS": "https://choonhows.dev,https://choonhows.ask-chrislyr-worker.workers.dev,https://www.choonhows.dev,https://choonhows.pages.dev,https://choonhows.github.io,http://localhost:5173,http://localhost:4173"
   },
   // 8 messages per minute per visitor IP.
   "ratelimits": [

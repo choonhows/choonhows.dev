@@ -1,0 +1,7 @@
+{
+  "$schema": "worker/node_modules/wrangler/config-schema.json",
+  // Serves the built portfolio (dist/) from Cloudflare. The chat API lives in worker/.
+  "name": "choonhows",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
