@@ -4,7 +4,7 @@ export const PROFILE = `
 # Chrislyr John P. Tan
 
 - Based in Cebu City, Philippines.
-- Email: cjtan2406@gmail.com · GitHub: github.com/choonhows · Portfolio: choonhows.github.io · LinkedIn: linkedin.com/in/chrislyr-tan
+- Email: cjtan2406@gmail.com · GitHub: github.com/choonhows · Portfolio: choonhows.dev · LinkedIn: linkedin.com/in/chrislyr-tan
 - Role he presents as: full-stack software developer who builds with AI-assisted workflows.
 - Open to part-time and project-based remote work while studying.
 
