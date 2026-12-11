@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import Lenis from 'lenis'
+import { AskSection } from './AskSection'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -485,6 +486,26 @@ function App() {
     }
   }, [])
 
+  const sectionForSource: Record<string, NavItem> = {
+    Education: 'about',
+    Experience: 'about',
+    Certification: 'about',
+    Skills: 'tools',
+    'How he works': 'tools',
+  }
+
+  const openSource = (source: string) => {
+    const project = projects.find((item) => item.title === source)
+    if (project) {
+      setOpenProject(project)
+      return
+    }
+    const target = document.getElementById(sectionForSource[source] ?? 'home')
+    if (!target) return
+    if (lenisRef.current) lenisRef.current.scrollTo(target, { offset: -90, duration: 0.7 })
+    else target.scrollIntoView({ behavior: 'smooth' })
+  }
+
   const scrollToSection = (event: MouseEvent<HTMLAnchorElement>, id: NavItem) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 
@@ -691,6 +712,15 @@ function App() {
                 </article>
               ))}
             </div>
+          </section>
+
+          <section className="ask-section page-section" id="ask" aria-labelledby="ask-title">
+            <SplitHeading id="ask-title" first="ASK" second="ABOUT ME" />
+            <AskSection
+              avatarSrc={assetPath('profile.jpg')}
+              sourceTargets={[...projects.map((project) => project.title), ...Object.keys(sectionForSource)]}
+              onOpenSource={openSource}
+            />
           </section>
 
           <section className="contact-section page-section" id="contact" aria-labelledby="contact-title">
