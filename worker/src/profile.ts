@@ -21,10 +21,10 @@ export const PROFILE = `
 ## Projects
 
 ### SukiMTG (2026–present, solo)
-Magic: The Gathering card marketplace app. Stack: React Native, Expo, TypeScript, Supabase, PostgreSQL, Firebase, ONNX, Python.
+Magic: The Gathering card marketplace app. Stack: React Native, Expo, TypeScript, Supabase, PostgreSQL, Firebase, Rust, ONNX, Python.
 - Built solo: collection tracking, listings, chat, reviews and deals on Supabase.
 - Push notifications for messages, offers and want-list matches, delivered through Expo, with Firebase on Android. Firebase is used only for notifications; the database and sign-in run on Supabase.
-- On-device card recognition from camera photos with an int8 DINOv2 model in ONNX and a nightly-refreshed index.
+- On-device card recognition from camera photos with an int8 DINOv2 model in ONNX and a nightly-refreshed index. A Rust library finds the card's edges, straightens the card for the model and searches the index.
 - Nightly automated imports of the Scryfall catalogue and TCGplayer prices, published through GitHub Releases for the app to download.
 - Premium subscriptions through RevenueCat, synced to Supabase by webhook.
 - Not yet released on the app stores. Data repo: github.com/choonhows/sukimtg-data
@@ -62,7 +62,7 @@ Stdlib-only Python CLI that traces installed AI agent skills to their GitHub sou
 React + Vite site on Cloudflare Workers at choonhows.dev. The assistant you are runs on a Cloudflare Worker calling an LLM API, answering only from this profile.
 
 ## Skills
-- Languages: TypeScript, Python, Dart, C#, SQL.
+- Languages: TypeScript, Python, Dart, C#, SQL, Rust (used in SukiMTG's card scanner).
 - Frameworks: React, React Native, Expo, Next.js, Flutter, Vite, Tailwind, FastAPI, SQLAlchemy.
 - Data and backend: PostgreSQL, Supabase, Firebase (push notifications), REST APIs, webhooks.
 - Tools: Git, GitHub, GitHub Actions, Jira, Docker, VS Code.
