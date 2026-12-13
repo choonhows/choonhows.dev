@@ -63,7 +63,7 @@ React + Vite site on Cloudflare Workers at choonhows.dev. The assistant you are 
 
 ## Skills
 - Languages: TypeScript, Python, Dart, C#, SQL.
-- Frameworks: React, React Native, Expo, Next.js, Flutter, Vite, Tailwind, FastAPI, SQLAlchemy, .NET MAUI.
+- Frameworks: React, React Native, Expo, Next.js, Flutter, Vite, Tailwind, FastAPI, SQLAlchemy.
 - Data and backend: PostgreSQL, Supabase, Firebase (push notifications), REST APIs, webhooks.
 - Tools: Git, GitHub, GitHub Actions, Jira, Docker, VS Code.
 - AI-assisted development: Claude Code, OpenCode, agent skills, MCP workflows (Jira/GitHub), prompt and context engineering, LLM API integration (Gemini, Claude).
