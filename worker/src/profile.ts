@@ -21,8 +21,9 @@ export const PROFILE = `
 ## Projects
 
 ### SukiMTG (2026–present, solo)
-Magic: The Gathering card marketplace app. Stack: React Native, Expo, TypeScript, Supabase, PostgreSQL, ONNX, Python.
-- Built solo: collection tracking, listings, chat, reviews, deals and push notifications on Supabase.
+Magic: The Gathering card marketplace app. Stack: React Native, Expo, TypeScript, Supabase, PostgreSQL, Firebase, ONNX, Python.
+- Built solo: collection tracking, listings, chat, reviews and deals on Supabase.
+- Push notifications for messages, offers and want-list matches, delivered through Expo, with Firebase on Android. Firebase is used only for notifications; the database and sign-in run on Supabase.
 - On-device card recognition from camera photos with an int8 DINOv2 model in ONNX and a nightly-refreshed index.
 - Nightly automated imports of the Scryfall catalogue and TCGplayer prices, published through GitHub Releases for the app to download.
 - Premium subscriptions through RevenueCat, synced to Supabase by webhook.
@@ -58,12 +59,12 @@ Stdlib-only Python CLI that traces installed AI agent skills to their GitHub sou
 - Repo: github.com/choonhows/agent-skills-updater
 
 ### This portfolio and its "Ask about me" assistant (2026, solo)
-React + Vite site on GitHub Pages. The assistant you are runs on a Cloudflare Worker calling an LLM API, answering only from this profile.
+React + Vite site on Cloudflare Workers at choonhows.dev. The assistant you are runs on a Cloudflare Worker calling an LLM API, answering only from this profile.
 
 ## Skills
 - Languages: TypeScript, Python, Dart, C#, SQL.
 - Frameworks: React, React Native, Expo, Next.js, Flutter, Vite, Tailwind, FastAPI, SQLAlchemy, .NET MAUI.
-- Data and backend: PostgreSQL, Supabase, REST APIs, webhooks.
+- Data and backend: PostgreSQL, Supabase, Firebase (push notifications), REST APIs, webhooks.
 - Tools: Git, GitHub, GitHub Actions, Jira, Docker, VS Code.
 - AI-assisted development: Claude Code, OpenCode, agent skills, MCP workflows (Jira/GitHub), prompt and context engineering, LLM API integration (Gemini, Claude).
 - Quality: functional, UI and iOS testing, bug reporting, usability review, Pytest, Vitest, integration testing.
